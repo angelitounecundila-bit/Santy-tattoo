@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>Santioz Tattoo Studio — Estudio Privado de Santiago</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Nocturne palette: Prussian midnight steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Fonts */
+      --font-headline: 'EB Garamond', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.10), transparent 48%);
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+
+      /* 3. Shared tokens */
+      --positive: #52d19c;
+      --warning: #e07a5f;
+      --positive-tint: color-mix(in srgb, var(--positive) 12%, transparent);
+      --positive-border: color-mix(in srgb, var(--positive) 35%, transparent);
+      --warning-tint: color-mix(in srgb, var(--warning) 12%, transparent);
+      --warning-border: color-mix(in srgb, var(--warning) 35%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 38%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --focus: #dfaa5b;
+
+      /* Narrative type scale (adjusted slightly up for EB Garamond x-height) */
+      --display-size: clamp(2.85rem, 1.65rem + 4.4vw, 4.9rem);
+      --headline-size: clamp(1.95rem, 1.3rem + 2.1vw, 2.8rem);
+      --subhead-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+      --body-size: clamp(1.02rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-medium: 320ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-shell {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      min-height: 100vh;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+
+    .brand-mark {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .brand-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .brand-name em {
+      color: var(--primary);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--tertiary);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .nav-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      transition: color var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .nav-link:hover {
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.06;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .display-title {
+      font-size: var(--display-size);
+    }
+    .display-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .section-title {
+      font-size: var(--headline-size);
+    }
+    .section-title em {
+      font-style: italic;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .card-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--primary);
+      margin: var(--space-sm) 0 0;
+    }
+    .lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0;
+      line-height: 1.65;
+    }
+    .body-copy {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+      line-height: 1.62;
+    }
+    .body-copy strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Panels & Surfaces */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background-color: var(--surface-container-low);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-sm {
+      min-height: 40px;
+      padding: 0 var(--space-md);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      width: fit-content;
+    }
+    .badge-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid var(--brass-border);
+    }
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+      border: 1px solid var(--positive-border);
+    }
+    .badge-warning {
+      background: var(--warning-tint);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+
+    /* Hero section */
+    .hero-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding: var(--space-xl) 0 var(--space-lg);
+      border-bottom: var(--hairline);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .telemetry-rail {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .telemetry-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .telemetry-value {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .telemetry-mono {
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-weight: 500;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section framing */
+    .section-block {
+      display: grid;
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    /* Specialties Grid */
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .specialty-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  transform var(--dur-short) var(--ease-out);
+      cursor: pointer;
+    }
+    .specialty-card:hover {
+      background-color: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+    .specialty-card.is-selected {
+      background-color: var(--surface-container-high);
+      box-shadow: var(--panel-highlight), 0 0 0 1px var(--primary);
+    }
+    .specialty-meta {
+      display: grid;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+    }
+    .meta-key {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+    .meta-val {
+      color: var(--on-surface);
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .specialty-briefing {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .briefing-specs {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .briefing-spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      font-size: 0.95rem;
+    }
+    .briefing-spec-row:last-child {
+      border-bottom: none;
+    }
+
+    /* Studio & Hygiene Asymmetric Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .privacy-pillars {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .pillar-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .icon-frame {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--brass-tint);
+      border: 1px solid var(--brass-border);
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+    .icon-frame-sky {
+      background: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      color: var(--tertiary);
+    }
+    .icon-frame-positive {
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      color: var(--positive);
+    }
+    .icon-frame-warning {
+      background: var(--warning-tint);
+      border: 1px solid var(--warning-border);
+      color: var(--warning);
+    }
+
+    .hygiene-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .hygiene-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    /* AFTERCARE SHOWCASE (Centerpiece) */
+    .aftercare-showcase {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .stage-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .stage-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .stage-btn {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .stage-btn.is-active {
+      background: var(--primary-container);
+      color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .aftercare-timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .phase-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .phase-card.is-active {
+      background: var(--surface-container-high);
+      box-shadow: var(--panel-highlight), 0 0 0 1px var(--primary);
+    }
+    .phase-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .phase-steps {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.96rem;
+    }
+    .phase-steps li strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+    .phase-key-note {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Interactive Care Checklist + Recommendations/Precautions */
+    .aftercare-guidance-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .guidance-list {
+      list-style: none;
+      margin: var(--space-md) 0 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .guidance-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+    }
+    .guidance-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .guidance-item strong {
+      color: var(--on-surface);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+
+    .checklist-panel {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .checklist-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  color var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .check-tile:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .check-tile.is-checked {
+      background: var(--positive-tint);
+      box-shadow: inset 0 0 0 1px var(--positive-border);
+      color: var(--on-surface);
+    }
+    .check-box-indicator {
+      width: 20px;
+      height: 20px;
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--on-primary);
+    }
+    .check-tile.is-checked .check-box-indicator {
+      background: var(--positive);
+      border-color: transparent;
+    }
+
+    .alert-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--background);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--rounded);
+    }
+
+    /* Booking Section */
+    .booking-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .step-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .booking-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-group-full {
+      grid-column: 1 / -1;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .field-input,
+    .field-select,
+    .field-textarea {
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      padding: 0.7rem 0.85rem;
+      font-size: 0.96rem;
+      min-height: 44px;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+    .field-select {
+      padding-right: 2.2rem;
+    }
+    .field-textarea {
+      min-height: 96px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+    .field-input:focus-visible,
+    .field-select:focus-visible,
+    .field-textarea:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .field-hint {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+    }
+
+    .message-preview {
+      white-space: pre-wrap;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .contact-channels {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .channel-card {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .inline-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--positive);
+      min-height: 1.25rem;
+      margin-top: var(--space-xs);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      padding: var(--space-xl) 0 var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.will-animate {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    .reveal.will-animate.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .hero-section,
+      .specialty-briefing,
+      .studio-grid,
+      .aftercare-timeline-grid,
+      .aftercare-guidance-grid,
+      .booking-workspace {
+        grid-template-columns: 1fr;
+      }
+      .booking-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .aftercare-showcase {
+        padding: var(--space-md);
+      }
+      .hygiene-grid,
+      .booking-steps,
+      .form-grid,
+      .telemetry-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div class="page-grid">
+
+      <!-- TOP BAR -->
+      <header class="top-bar">
+        <div class="brand-mark">
+          <span class="coord-label">Lote 1 · Casa 150 · Estudio Privado</span>
+          <span class="brand-name">Santioz <em>Tattoo</em> Studio</span>
+        </div>
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a class="nav-link" href="#especialidades">Especialidades</a>
+          <a class="nav-link" href="#estudio">Estudio e higiene</a>
+          <a class="nav-link" href="#cuidados">Cuidados</a>
+          <a class="nav-link" href="#agenda">Agenda</a>
+        </nav>
+      </header>
+
+      <!-- HERO SECTION -->
+      <section class="hero-section" aria-labelledby="hero-title">
+        <div>
+          <span class="badge badge-sky">Estudio Privado de Santiago · Cita Previa</span>
+          <h1 id="hero-title" class="title display-title" style="margin-top: var(--space-md);">
+            Santioz <em>Tattoo</em> Studio
+          </h1>
+          <p class="deck-brass">Blackwork · Línea Fina · Caricaturas y Cómic · Fechas y Lettering</p>
+          <p class="lede">
+            Tatuaje de autor en un estudio privado en casa ubicado en <strong>Lote 1, Casa 150</strong>.
+            Sesiones individuales bajo cita previa, protocolo clínico de bioseguridad y enfoque técnico dedicado
+            exclusivamente a cuatro especialidades de trazo limpio y duradero.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" onclick="jumpToBooking()">
+              <i data-lucide="message-circle" aria-hidden="true"></i>
+              <span>Agendar por WhatsApp · 310 716 7932</span>
+            </button>
+            <a class="btn btn-secondary" href="#cuidados">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              <span>Ver guía de cuidados</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="panel telemetry-rail" aria-label="Ficha directa del estudio">
+          <span class="coord-label">Bitácora del estudio</span>
+          <div class="telemetry-grid">
+            <div class="telemetry-item">
+              <span class="meta-key">Artista</span>
+              <span class="telemetry-value">Santiago (Santioz)</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="meta-key">Dirección</span>
+              <span class="telemetry-value">Lote 1, Casa 150</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="meta-key">Modalidad</span>
+              <span class="telemetry-value">Privado · 1 a 1</span>
+            </div>
+            <div class="telemetry-item">
+              <span class="meta-key">WhatsApp directo</span>
+              <span class="telemetry-mono">310 716 7932</span>
+            </div>
+          </div>
+          <div class="observation-well" style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+            <div>
+              <span class="coord-label" style="display: block;">Instagram oficial</span>
+              <span style="color: var(--on-surface); font-size: 0.98rem;">@santioz</span>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextDirect('@santioz', 'hero-copy-status', 'Usuario @santioz copiado')">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>Copiar @santioz</span>
+            </button>
+          </div>
+          <div id="hero-copy-status" class="inline-status" aria-live="polite"></div>
+        </aside>
+      </section>
+
+      <!-- SPECIALTIES SECTION (ONLY THE 4 REAL STYLES) -->
+      <section id="especialidades" class="section-block reveal" aria-labelledby="spec-title">
+        <div class="section-header">
+          <h2 id="spec-title" class="title section-title">
+            Cuatro especialidades, <em>precisión</em> en cada trazo
+          </h2>
+          <p class="deck-brass">Disciplinas reales de Santioz · Sin estilos ajenos al oficio del estudio</p>
+        </div>
+
+        <div class="specialties-grid">
+          <article class="panel specialty-card is-selected" data-style-card="Blackwork" tabindex="0" onclick="selectSpecialty('Blackwork')" onkeydown="handleSpecialtyKey(event, 'Blackwork')">
+            <div>
+              <span class="coord-label">01 / Blackwork</span>
+              <h3 class="card-title" style="margin-top: var(--space-sm);">Blackwork</h3>
+              <p class="body-copy" style="margin-top: var(--space-sm); font-size: 0.96rem;">
+                Contraste alto en tinta negra pura, rellenos sólidos uniformes y tramados gráficos o botánicos con lectura limpia a distancia.
+              </p>
+            </div>
+            <div class="specialty-meta">
+              <div class="meta-row">
+                <span class="meta-key">Enfoque</span>
+                <span class="meta-val">Saturación negra y contraste</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key">Zonas ideales</span>
+                <span class="meta-val">Antebrazo, brazo, pantorrilla</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel specialty-card" data-style-card="Línea Fina" tabindex="0" onclick="selectSpecialty('Línea Fina')" onkeydown="handleSpecialtyKey(event, 'Línea Fina')">
+            <div>
+              <span class="coord-label">02 / Línea Fina</span>
+              <h3 class="card-title" style="margin-top: var(--space-sm);">Línea Fina</h3>
+              <p class="body-copy" style="margin-top: var(--space-sm); font-size: 0.96rem;">
+                Trazos delicados de calibre fino y profundidad controlada para piezas sutiles, minimalistas y equilibradas que cicatrizan con nitidez.
+              </p>
+            </div>
+            <div class="specialty-meta">
+              <div class="meta-row">
+                <span class="meta-key">Enfoque</span>
+                <span class="meta-val">Aguja fina y pulso ligero</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key">Zonas ideales</span>
+                <span class="meta-val">Muñeca, clavícula, antebrazo</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel specialty-card" data-style-card="Caricaturas / Cómic" tabindex="0" onclick="selectSpecialty('Caricaturas / Cómic')" onkeydown="handleSpecialtyKey(event, 'Caricaturas / Cómic')">
+            <div>
+              <span class="coord-label">03 / Caricaturas · Cómic</span>
+              <h3 class="card-title" style="margin-top: var(--space-sm);">Caricaturas / Cómic</h3>
+              <p class="body-copy" style="margin-top: var(--space-sm); font-size: 0.96rem;">
+                Personajes, viñetas e iconografía ilustrada con variación expresiva de línea, achurados de cómic y fidelidad al carácter original.
+              </p>
+            </div>
+            <div class="specialty-meta">
+              <div class="meta-row">
+                <span class="meta-key">Enfoque</span>
+                <span class="meta-val">Trazo dinámico y expresión</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key">Zonas ideales</span>
+                <span class="meta-val">Brazo, pierna, hombro</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel specialty-card" data-style-card="Fechas / Lettering" tabindex="0" onclick="selectSpecialty('Fechas / Lettering')" onkeydown="handleSpecialtyKey(event, 'Fechas / Lettering')">
+            <div>
+              <span class="coord-label">04 / Fechas · Lettering</span>
+              <h3 class="card-title" style="margin-top: var(--space-sm);">Fechas / Lettering</h3>
+              <p class="body-copy" style="margin-top: var(--space-sm); font-size: 0.96rem;">
+                Tipografía a medida, fechas conmemorativas, números romanos e iniciales proporcionadas a la curvatura natural del músculo.
+              </p>
+            </div>
+            <div class="specialty-meta">
+              <div class="meta-row">
+                <span class="meta-key">Enfoque</span>
+                <span class="meta-val">Proporción tipográfica y espaciado</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-key">Zonas ideales</span>
+                <span class="meta-val">Costillas, antebrazo, nuca</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Dynamic Technical Briefing Panel -->
+        <div class="panel-low specialty-briefing" aria-live="polite">
+          <div>
+            <span id="briefing-badge" class="badge badge-brass">Especialidad seleccionada: Blackwork</span>
+            <h3 id="briefing-heading" class="card-title" style="margin-top: var(--space-sm);">
+              Cómo trabaja Santiago tu pieza de Blackwork
+            </h3>
+            <p id="briefing-desc" class="body-copy" style="margin-top: var(--space-sm); font-size: 0.96rem;">
+              Se ajusta el contraste entre zonas de negro sólido y piel libre para que la lectura permanezca limpia con el paso de los años, evitando saturar áreas demasiado pequeñas.
+            </p>
+            <div style="margin-top: var(--space-md);">
+              <button type="button" class="btn btn-primary btn-sm" onclick="applySelectedStyleToBooking()">
+                <i data-lucide="arrow-down" aria-hidden="true"></i>
+                <span id="briefing-cta-text">Cotizar Blackwork por WhatsApp</span>
+              </button>
+            </div>
+          </div>
+          <div class="observation-well briefing-specs">
+            <div class="briefing-spec-row">
+              <span class="meta-key">Qué enviar al cotizar</span>
+              <span id="briefing-ref" style="color: var(--on-surface); text-align: right;">2–3 referencias, zona y tamaño en cm</span>
+            </div>
+            <div class="briefing-spec-row">
+              <span class="meta-key">Tiempo estimado</span>
+              <span id="briefing-time" style="color: var(--tertiary); text-align: right;">1.5 a 4 horas según área</span>
+            </div>
+            <div class="briefing-spec-row">
+              <span class="meta-key">Prioridad de curación</span>
+              <span id="briefing-care" style="color: var(--positive); text-align: right;">Hidratación fina sin costras gruesas</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- STUDIO PRIVACY & HYGIENE -->
+      <section id="estudio" class="section-block reveal" aria-labelledby="studio-title">
+        <div class="section-header">
+          <h2 id="studio-title" class="title section-title">
+            Privacidad en <em>Lote 1, Casa 150</em> y protocolo de higiene
+          </h2>
+          <p class="deck-brass">Atención exclusiva por cita · Bioseguridad clínica en cada sesión</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="panel">
+            <span class="badge badge-sky">Estudio privado en casa</span>
+            <h3 class="card-title" style="margin-top: var(--space-sm);">
+              Un espacio reservado para tatuar sin interrupciones
+            </h3>
+            <p class="body-copy" style="margin-top: var(--space-sm); font-size: 0.98rem;">
+              En Santioz Tattoo Studio no hay tráfico de personas, salas de espera concurridas ni tiempos apurados.
+              Al trabajar en estudio privado en <strong>Lote 1, Casa 150</strong>, cada turno está reservado exclusivamente para ti.
+            </p>
+
+            <div class="privacy-pillars">
+              <div class="pillar-row">
+                <span class="icon-frame"><i data-lucide="lock" aria-hidden="true"></i></span>
+                <div>
+                  <strong style="color: var(--on-surface); display: block;">Sesión 1 a 1 bajo cita previa</strong>
+                  <span class="body-copy" style="font-size: 0.92rem;">Privacidad total para tatuajes en zonas sensibles, pausas cómodas y música a tu elección.</span>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <span class="icon-frame icon-frame-sky"><i data-lucide="calendar" aria-hidden="true"></i></span>
+                <div>
+                  <strong style="color: var(--on-surface); display: block;">Revisión anatómica sin prisas</strong>
+                  <span class="body-copy" style="font-size: 0.92rem;">Probamos escala, orientación y ubicación del stencil frente al espejo hasta lograr el calce exacto.</span>
+                </div>
+              </div>
+              <div class="pillar-row">
+                <span class="icon-frame"><i data-lucide="map-pin" aria-hidden="true"></i></span>
+                <div>
+                  <strong style="color: var(--on-surface); display: block;">Ubicación clara al confirmar</strong>
+                  <span class="body-copy" style="font-size: 0.92rem;">Referencia directa en Lote 1, Casa 150 y seguimiento posterior directo con Santiago vía WhatsApp.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hygiene-grid" aria-label="Normas de higiene y preparación">
+            <article class="panel hygiene-card">
+              <span class="icon-frame icon-frame-positive"><i data-lucide="package-check" aria-hidden="true"></i></span>
+              <span class="coord-label">Asepsia 01</span>
+              <h3 class="card-title">Material 100% desechable</h3>
+              <p class="body-copy" style="font-size: 0.93rem;">
+                Cartuchos de agujas sellados de fábrica, guantes de nitrilo y copas de tinta de un solo uso abiertos frente a ti al comenzar.
+              </p>
+            </article>
+
+            <article class="panel hygiene-card">
+              <span class="icon-frame icon-frame-sky"><i data-lucide="shield-check" aria-hidden="true"></i></span>
+              <span class="coord-label">Asepsia 02</span>
+              <h3 class="card-title">Barreras y superficies selladas</h3>
+              <p class="body-copy" style="font-size: 0.93rem;">
+                Protección descartable en camilla, máquina, cables y apoyabrazos para eliminar cualquier riesgo de contaminación cruzada.
+              </p>
+            </article>
+
+            <article class="panel hygiene-card">
+              <span class="icon-frame"><i data-lucide="sparkles" aria-hidden="true"></i></span>
+              <span class="coord-label">Asepsia 03</span>
+              <h3 class="card-title">Desinfección entre sesiones</h3>
+              <p class="body-copy" style="font-size: 0.93rem;">
+                Limpieza de grado clínico antes y después de cada cita, con manejo certificado de residuos cortopunzantes.
+              </p>
+            </article>
+
+            <article class="panel hygiene-card">
+              <span class="icon-frame icon-frame-sky"><i data-lucide="clipboard-check" aria-hidden="true"></i></span>
+              <span class="coord-label">Antes de llegar</span>
+              <h3 class="card-title">Preparación para tu cita</h3>
+              <p class="body-copy" style="font-size: 0.93rem;">
+                Duerme bien, aliméntate antes de la sesión, hidrata la piel los días previos y evita alcohol durante las 24 horas anteriores.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- AFTERCARE SHOWCASE SECTION (HIGHLIGHTED CENTERPIECE) -->
+      <section id="cuidados" class="section-block reveal" aria-labelledby="aftercare-title">
+        <div class="section-header-row">
+          <div>
+            <h2 id="aftercare-title" class="title section-title">
+              Cuidados posteriores y <em>guía de cicatrización</em>
+            </h2>
+            <p class="deck-brass">Protocolo Aftercare · Del primer lavado a la piel completamente sellada</p>
+          </div>
+          <span class="badge badge-positive">50% del resultado final depende del cuidado</span>
+        </div>
+
+        <div class="aftercare-showcase">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-md);">
+            <p class="body-copy">
+              Un tatuaje recién hecho es una herida superficial controlada. Seguir esta secuencia por etapas protege la nitidez
+              de la <strong>línea fina</strong>, evita fugas en el <strong>lettering</strong> y mantiene la profundidad del negro en <strong>blackwork</strong> y <strong>cómic</strong>.
+            </p>
+          </div>
+
+          <!-- Interactive Current Stage Selector -->
+          <div class="stage-selector-bar">
+            <div>
+              <span class="coord-label" style="display: block;">¿En qué día de cicatrización estás?</span>
+              <span id="stage-summary-text" style="color: var(--on-surface); font-size: 0.94rem;">
+                Etapa activa: Primeras 2 a 4 horas — prioridad en higiene limpia y retiro cuidadoso del vendaje.
+              </span>
+            </div>
+            <div class="stage-buttons" role="group" aria-label="Seleccionar etapa de cicatrización">
+              <button type="button" class="stage-btn is-active" data-stage-btn="0" onclick="selectAftercareStage(0)">Horas 2–4</button>
+              <button type="button" class="stage-btn" data-stage-btn="1" onclick="selectAftercareStage(1)">Días 1–3</button>
+              <button type="button" class="stage-btn" data-stage-btn="2" onclick="selectAftercareStage(2)">Días 4–14</button>
+              <button type="button" class="stage-btn" data-stage-btn="3" onclick="selectAftercareStage(3)">Días 15–30+</button>
+            </div>
+          </div>
+
+          <!-- 4-Step Healing Guide Cards -->
+          <div class="aftercare-timeline-grid">
+            <article class="panel phase-card is-active" data-phase-card="0">
+              <div>
+                <div class="phase-card-head">
+                  <div>
+                    <span class="badge badge-brass">Paso 01 · Primeras 2 a 4 horas</span>
+                    <h3 class="card-title" style="margin-top: var(--space-sm);">Retiro del vendaje y primer lavado</h3>
+                  </div>
+                  <span class="icon-frame"><i data-lucide="clock" aria-hidden="true"></i></span>
+                </div>
+                <ol class="phase-steps" style="margin-top: var(--space-md);">
+                  <li><strong>Lava tus manos</strong> con agua y jabón antes de tocar el área tatuada.</li>
+                  <li><strong>Retira el film o vendaje</strong> suavemente bajo agua tibia según la indicación que te dio Santiago al terminar.</li>
+                  <li><strong>Limpia con jabón neutro</strong> sin perfume usando únicamente las yemas de los dedos en círculos suaves para retirar plasma y tinta excedente.</li>
+                  <li><strong>Seca a toques</strong> con toalla de papel desechable limpia (nunca frotes ni uses toallas de tela húmedas).</li>
+                </ol>
+              </div>
+              <div class="phase-key-note">
+                <i data-lucide="info" style="color: var(--primary); flex-shrink: 0;" aria-hidden="true"></i>
+                <span>Deja respirar la piel 15 minutos antes de aplicar cualquier producto.</span>
+              </div>
+            </article>
+
+            <article class="panel phase-card" data-phase-card="1">
+              <div>
+                <div class="phase-card-head">
+                  <div>
+                    <span class="badge badge-sky">Paso 02 · Días 1 a 3</span>
+                    <h3 class="card-title" style="margin-top: var(--space-sm);">Limpieza regular e hidratación mínima</h3>
+                  </div>
+                  <span class="icon-frame icon-frame-sky"><i data-lucide="droplets" aria-hidden="true"></i></span>
+                </div>
+                <ol class="phase-steps" style="margin-top: var(--space-md);">
+                  <li><strong>Lava 2 a 3 veces al día</strong> con agua tibia y jabón neutro líquido, retirando sudor o residuos de crema anterior.</li>
+                  <li><strong>Aplica una capa ultradelgada</strong> de pomada cicatrizante recomendada; la piel debe verse hidratada, nunca brillante ni pastosa.</li>
+                  <li><strong>Permite la transpiración</strong>: el exceso de crema tapa los poros, ablanda la piel y favorece pérdida de definición.</li>
+                  <li><strong>Usa ropa holgada</strong> de algodón limpio para evitar roce constante o adherencia de fibras sobre el trazo.</li>
+                </ol>
+              </div>
+              <div class="phase-key-note">
+                <i data-lucide="info" style="color: var(--tertiary); flex-shrink: 0;" aria-hidden="true"></i>
+                <span>Menos es más: una cantidad mínima absorbida en segundos es suficiente.</span>
+              </div>
+            </article>
+
+            <article class="panel phase-card" data-phase-card="2">
+              <div>
+                <div class="phase-card-head">
+                  <div>
+                    <span class="badge badge-brass">Paso 03 · Días 4 a 14</span>
+                    <h3 class="card-title" style="margin-top: var(--space-sm);">Descamación natural y control del prurito</h3>
+                  </div>
+                  <span class="icon-frame"><i data-lucide="layers" aria-hidden="true"></i></span>
+                </div>
+                <ol class="phase-steps" style="margin-top: var(--space-md);">
+                  <li><strong>Aparecerán pellejos finos</strong> o descamación ligera parecida a una piel reseca por el sol; es parte normal de la renovación.</li>
+                  <li><strong>Prohibido rascar o halar</strong> costras o piel suelta: arrancar una escama prematura puede llevarse pigmento de la dermis.</li>
+                  <li><strong>Cambia a crema hidratante neutra</strong> sin alcohol ni fragancias, aplicándola 2 veces al día cuando sientas tirantez.</li>
+                  <li><strong>Si sientes picazón</strong>, da ligeros toques con la palma limpia sobre la crema recién aplicada en lugar de rascarte.</li>
+                </ol>
+              </div>
+              <div class="phase-key-note">
+                <i data-lucide="info" style="color: var(--primary); flex-shrink: 0;" aria-hidden="true"></i>
+                <span>Es normal que el negro luzca levemente opaco durante esta muda epidérmica.</span>
+              </div>
+            </article>
+
+            <article class="panel phase-card" data-phase-card="3">
+              <div>
+                <div class="phase-card-head">
+                  <div>
+                    <span class="badge badge-positive">Paso 04 · Días 15 a 30+</span>
+                    <h3 class="card-title" style="margin-top: var(--space-sm);">Maduración profunda y protección solar</h3>
+                  </div>
+                  <span class="icon-frame icon-frame-positive"><i data-lucide="sun" aria-hidden="true"></i></span>
+                </div>
+                <ol class="phase-steps" style="margin-top: var(--space-md);">
+                  <li><strong>La superficie se ve cerrada</strong> alrededor de la tercera semana, pero las capas internas siguen regenerándose hasta el día 30–40.</li>
+                  <li><strong>Reanuda inmersión solo al sanar</strong> por completo: espera mínimo 3 semanas antes de entrar a piscinas, mar o saunas.</li>
+                  <li><strong>Protege con SPF 50+</strong> cada vez que expongas el tatuaje al sol una vez cerrada la piel; la radiación UV degrada el negro y ensancha líneas.</li>
+                  <li><strong>Mantén la piel hidratada</strong> de forma habitual para conservar el contraste del blackwork y la lectura de fechas o cómics.</li>
+                </ol>
+              </div>
+              <div class="phase-key-note">
+                <i data-lucide="info" style="color: var(--positive); flex-shrink: 0;" aria-hidden="true"></i>
+                <span>Al mes puedes enviar foto con luz natural al 310 716 7932 para revisar el curado.</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Recommendations vs Precautions -->
+          <div class="aftercare-guidance-grid">
+            <article class="panel">
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <span class="icon-frame icon-frame-positive"><i data-lucide="check-circle-2" aria-hidden="true"></i></span>
+                <div>
+                  <span class="coord-label" style="color: var(--positive);">Recomendaciones esenciales</span>
+                  <h3 class="card-title">Qué sí debes hacer</h3>
+                </div>
+              </div>
+              <ul class="guidance-list">
+                <li class="guidance-item">
+                  <i data-lucide="check" style="color: var(--positive); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Higiene con jabón neutro sin perfume</strong>Lava suavemente mañana, tarde y noche durante la primera semana con manos limpias.</div>
+                </li>
+                <li class="guidance-item">
+                  <i data-lucide="check" style="color: var(--positive); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Secado exclusivo con papel limpio</strong>Absorbe la humedad a toques ligeros sin arrastrar sobre la piel recién tatuada.</div>
+                </li>
+                <li class="guidance-item">
+                  <i data-lucide="check" style="color: var(--positive); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Capas delgadas de cicatrizante</strong>Permite que el tatuaje respire para evitar maceración o brotes alrededor del trazo.</div>
+                </li>
+                <li class="guidance-item">
+                  <i data-lucide="check" style="color: var(--positive); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Ropa fresca de algodón y sábanas limpias</strong>Reduce fricción y contacto con pelo de mascotas o polvo durante el descanso.</div>
+                </li>
+                <li class="guidance-item">
+                  <i data-lucide="check" style="color: var(--positive); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Bloqueador solar tras la cicatrización</strong>Un SPF 50+ constante es el mejor seguro de longevidad para línea fina y lettering.</div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <span class="icon-frame icon-frame-warning"><i data-lucide="alert-triangle" aria-hidden="true"></i></span>
+                <div>
+                  <span class="coord-label" style="color: var(--warning);">Precauciones obligatorias</span>
+                  <h3 class="card-title">Qué debes evitar</h3>
+                </div>
+              </div>
+              <ul class="guidance-list">
+                <li class="guidance-item">
+                  <i data-lucide="alert-triangle" style="color: var(--warning); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Nada de piscinas, mar, tinas o sauna</strong>La inmersión prolongada ablanda la piel y expone la herida a bacterias durante los primeros 21 días.</div>
+                </li>
+                <li class="guidance-item">
+                  <i data-lucide="alert-triangle" style="color: var(--warning); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Cero exposición solar directa</strong>El sol sobre piel recién tatuada inflama el tejido, quema la epidermis y daña el pigmento.</div>
+                </li>
+                <li class="guidance-item">
+                  <i data-lucide="alert-triangle" style="color: var(--warning); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>No rascar, frotar ni quitar costras</strong>Deja que cada escama se desprenda sola al lavar o hidratar suavemente.</div>
+                </li>
+                <li class="guidance-item">
+                  <i data-lucide="alert-triangle" style="color: var(--warning); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Evita ejercicio intenso y roce los primeros días</strong>El sudor excesivo y la fricción con ropa ajustada irritan la zona en fase aguda.</div>
+                </li>
+                <li class="guidance-item">
+                  <i data-lucide="alert-triangle" style="color: var(--warning); margin-top: 3px;" aria-hidden="true"></i>
+                  <div><strong>Sin alcohol, vaselina pesada ni remedios caseros</strong>Los productos oclusivos o irritantes bloquean el oxígeno y retrasan la regeneración.</div>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Interactive Daily Care Checklist (Persisted via notebookAppApi) -->
+          <div class="panel checklist-panel">
+            <div class="checklist-header">
+              <div>
+                <span class="coord-label">Control personal de curación</span>
+                <h3 class="card-title" style="margin-top: var(--space-xs);">Lista de verificación de cuidados</h3>
+              </div>
+              <div style="display: flex; align-items: center; gap: var(--space-md);">
+                <span id="checklist-progress" class="badge badge-sky">0 / 6 completados</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="reset-checklist-btn" onclick="resetChecklist(this)">
+                  <i data-lucide="refresh-cw" aria-hidden="true"></i>
+                  <span>Reiniciar lista</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="checklist-grid" id="checklist-grid">
+              <button type="button" class="check-tile" data-check-id="c1" onclick="toggleChecklistItem('c1')">
+                <span class="check-box-indicator"><i data-lucide="check" style="width: 14px; height: 14px;" aria-hidden="true"></i></span>
+                <span>Lavar manos antes de tocar el tatuaje</span>
+              </button>
+              <button type="button" class="check-tile" data-check-id="c2" onclick="toggleChecklistItem('c2')">
+                <span class="check-box-indicator"><i data-lucide="check" style="width: 14px; height: 14px;" aria-hidden="true"></i></span>
+                <span>Lavado suave con jabón neutro sin fragancia</span>
+              </button>
+              <button type="button" class="check-tile" data-check-id="c3" onclick="toggleChecklistItem('c3')">
+                <span class="check-box-indicator"><i data-lucide="check" style="width: 14px; height: 14px;" aria-hidden="true"></i></span>
+                <span>Secar a toques con toalla de papel limpia</span>
+              </button>
+              <button type="button" class="check-tile" data-check-id="c4" onclick="toggleChecklistItem('c4')">
+                <span class="check-box-indicator"><i data-lucide="check" style="width: 14px; height: 14px;" aria-hidden="true"></i></span>
+                <span>Aplicar capa fina de crema cicatrizante</span>
+              </button>
+              <button type="button" class="check-tile" data-check-id="c5" onclick="toggleChecklistItem('c5')">
+                <span class="check-box-indicator"><i data-lucide="check" style="width: 14px; height: 14px;" aria-hidden="true"></i></span>
+                <span>Evitar sol directo, piscinas y fricción</span>
+              </button>
+              <button type="button" class="check-tile" data-check-id="c6" onclick="toggleChecklistItem('c6')">
+                <span class="check-box-indicator"><i data-lucide="check" style="width: 14px; height: 14px;" aria-hidden="true"></i></span>
+                <span>Enviar foto cicatrizada al mes a Santiago</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="alert-strip">
+            <div style="display: flex; align-items: center; gap: var(--space-md);">
+              <span class="icon-frame"><i data-lucide="message-circle" aria-hidden="true"></i></span>
+              <div>
+                <strong style="color: var(--on-surface); display: block;">¿Notas enrojecimiento que aumenta después del día 4 o tienes dudas durante tu curación?</strong>
+                <span style="color: var(--on-surface-variant); font-size: 0.92rem;">
+                  Escríbele directamente a Santiago por WhatsApp al 310 716 7932 con una foto con buena luz natural.
+                </span>
+              </div>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextDirect('3107167932', 'aftercare-copy-status', 'Número de WhatsApp 310 716 7932 copiado')">
+              <i data-lucide="copy" aria-hidden="true"></i>
+              <span>Copiar 310 716 7932</span>
+            </button>
+          </div>
+          <div id="aftercare-copy-status" class="inline-status" aria-live="polite" style="margin-top: calc(var(--space-md) * -1);"></div>
+        </div>
+      </section>
+
+      <!-- BOOKING PROCESS & DIRECT WHATSAPP CONSULTATION -->
+      <section id="agenda" class="section-block reveal" aria-labelledby="booking-title">
+        <div class="section-header">
+          <h2 id="booking-title" class="title section-title">
+            Agenda tu cita privada y <em>cotiza por WhatsApp</em>
+          </h2>
+          <p class="deck-brass">Paso a paso para reservar en Lote 1, Casa 150 · Contacto directo 310 716 7932</p>
+        </div>
+
+        <div class="booking-steps">
+          <div class="panel-low step-tile">
+            <span class="coord-label">Paso 01</span>
+            <h3 class="card-title">Elige tu estilo</h3>
+            <p class="body-copy" style="font-size: 0.9rem;">Blackwork, Línea Fina, Caricaturas/Cómic o Fechas/Lettering.</p>
+          </div>
+          <div class="panel-low step-tile">
+            <span class="coord-label">Paso 02</span>
+            <h3 class="card-title">Zona y medida</h3>
+            <p class="body-copy" style="font-size: 0.9rem;">Define la zona del cuerpo y el tamaño aproximado en centímetros.</p>
+          </div>
+          <div class="panel-low step-tile">
+            <span class="coord-label">Paso 03</span>
+            <h3 class="card-title">Envía referencias</h3>
+            <p class="body-copy" style="font-size: 0.9rem;">Comparte tus imágenes de inspiración o la fecha/texto exacto por WhatsApp.</p>
+          </div>
+          <div class="panel-low step-tile">
+            <span class="coord-label">Paso 04</span>
+            <h3 class="card-title">Confirma tu turno</h3>
+            <p class="body-copy" style="font-size: 0.9rem;">Acordamos horario y te recibo en el estudio privado (Lote 1, Casa 150).</p>
+          </div>
+        </div>
+
+        <div class="booking-workspace">
+          <form class="panel" onsubmit="return false;" aria-label="Constructor de cotización para WhatsApp">
+            <span class="coord-label">Preparar mensaje de cotización</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs); margin-bottom: var(--space-lg);">
+              Cuéntale tu idea a Santiago
+            </h3>
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="input-name">Tu nombre</label>
+                <input id="input-name" class="field-input" type="text" placeholder="Ej. Camila" oninput="updateBookingPreview()">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-style">Especialidad</label>
+                <select id="input-style" class="field-select" onchange="updateBookingPreview()">
+                  <option value="Blackwork">Blackwork</option>
+                  <option value="Línea Fina">Línea Fina</option>
+                  <option value="Caricaturas / Cómic">Caricaturas / Cómic</option>
+                  <option value="Fechas / Lettering">Fechas / Lettering</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-zone">Zona del cuerpo</label>
+                <input id="input-zone" class="field-input" type="text" placeholder="Ej. Antebrazo interno" oninput="updateBookingPreview()">
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="input-size">Tamaño aproximado (cm)</label>
+                <input id="input-size" class="field-input" type="text" placeholder="Ej. 10 x 6 cm" oninput="updateBookingPreview()">
+              </div>
+
+              <div class="field-group field-group-full">
+                <label class="field-label" for="input-availability">Disponibilidad preferida</label>
+                <select id="input-availability" class="field-select" onchange="updateBookingPreview()">
+                  <option value="Entre semana">Entre semana</option>
+                  <option value="Fin de semana">Fin de semana</option>
+                  <option value="Horario flexible">Horario flexible</option>
+                </select>
+              </div>
+
+              <div class="field-group field-group-full">
+                <label class="field-label" for="input-idea">Idea, personaje o fecha / texto exacto</label>
+                <textarea id="input-idea" class="field-textarea" placeholder="Describe tu idea, personaje de cómic o la fecha exacta que quieres tatuar..." oninput="updateBookingPreview()"></textarea>
+                <span class="field-hint">Tip: al escribir por WhatsApp adjunta 2 o 3 imágenes de referencia junto con este mensaje.</span>
+              </div>
+            </div>
+          </form>
+
+          <div class="contact-channels">
+            <div class="panel">
+              <span class="coord-label">Vista previa lista para WhatsApp</span>
+              <div class="observation-well" style="margin-top: var(--space-sm);">
+                <pre id="whatsapp-preview" class="message-preview"></pre>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-md);">
+                <button type="button" class="btn btn-primary" style="flex: 1 1 auto;" onclick="copyWhatsappProposal()">
+                  <i data-lucide="message-circle" aria-hidden="true"></i>
+                  <span>Copiar mensaje para WhatsApp</span>
+                </button>
+              </div>
+              <div id="booking-copy-status" class="inline-status" aria-live="polite"></div>
+            </div>
+
+            <div class="panel-low channel-card">
+              <div>
+                <span class="coord-label">WhatsApp directo</span>
+                <div class="telemetry-mono" style="margin-top: var(--space-xs);">310 716 7932</div>
+                <span class="field-hint">Respuesta directa de Santiago para cotizaciones y citas.</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyTextDirect('3107167932', 'channel-copy-status', 'Número 310 716 7932 copiado al portapapeles')">
+                <i data-lucide="copy" aria-hidden="true"></i>
+                <span>Copiar número</span>
+              </button>
+            </div>
+
+            <div class="panel-low channel-card">
+              <div>
+                <span class="coord-label">Instagram · Portafolio reciente</span>
+                <div class="telemetry-value" style="margin-top: var(--space-xs);">@santioz</div>
+                <span class="field-hint">Estudio privado en Lote 1, Casa 150 · Solo con cita previa.</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="copyTextDirect('@santioz', 'channel-copy-status', 'Instagram @santioz copiado al portapapeles')">
+                <i data-lucide="instagram" aria-hidden="true"></i>
+                <span>Copiar @santioz</span>
+              </button>
+            </div>
+            <div id="channel-copy-status" class="inline-status" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="site-footer">
+        <div>
+          <span class="brand-name" style="font-size: 1.15rem;">Santioz <em>Tattoo</em> Studio</span>
+          <p style="margin: var(--space-xs) 0 0; color: var(--on-surface-variant);">
+            Estudio Privado de Santiago · Lote 1, Casa 150 · Blackwork, Línea Fina, Caricaturas/Cómic y Fechas/Lettering.
+          </p>
+        </div>
+        <div style="text-align: left;">
+          <span class="coord-label" style="display: block;">Canales oficiales</span>
+          <p style="margin: var(--space-xs) 0 0;">WhatsApp: 310 716 7932 · Instagram: @santioz</p>
+        </div>
+      </footer>
+
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const specialtyDetails = {
+      'Blackwork': {
+        badge: `Especialidad seleccionada: Blackwork`,
+        heading: `Cómo trabaja Santiago tu pieza de Blackwork`,
+        desc: `Se ajusta el contraste entre zonas de negro sólido y piel libre para que la lectura permanezca limpia con el paso de los años, evitando saturar áreas demasiado pequeñas.`,
+        ref: `2–3 referencias, zona y tamaño en cm`,
+        time: `1.5 a 4 horas según área`,
+        care: `Hidratación fina sin costras gruesas`
+      },
+      'Línea Fina': {
+        badge: `Especialidad seleccionada: Línea Fina`,
+        heading: `Cómo trabaja Santiago tu pieza de Línea Fina`,
+        desc: `Se calibran agujas finas y velocidad de máquina para lograr un trazo continuo y sutil sin lastimar de más la epidermis, respetando espacios mínimos para evitar que las líneas se junten al sanar.`,
+        ref: `Referencia limpia, zona y medida exacta`,
+        time: `45 min a 2 horas`,
+        care: `Protección solar rigurosa tras cicatrizar`
+      },
+      'Caricaturas / Cómic': {
+        badge: `Especialidad seleccionada: Caricaturas / Cómic`,
+        heading: `Cómo trabaja Santiago tu pieza de Caricaturas / Cómic`,
+        desc: `Adaptación fiel de personajes, expresiones y viñetas al volumen de la piel, equilibrando el grosor del contorno y los sombreados gráficos para conservar el carácter de la ilustración.`,
+        ref: `Imagen del personaje o escena y zona`,
+        time: `1.5 a 3.5 horas`,
+        care: `No arrancar escamas en zonas de relleno`
+      },
+      'Fechas / Lettering': {
+        badge: `Especialidad seleccionada: Fechas / Lettering`,
+        heading: `Cómo trabaja Santiago tu pieza de Fechas / Lettering`,
+        desc: `Composición tipográfica pensada según la postura natural del cuerpo, cuidando la apertura interna de letras y números para que cada carácter sea legible hoy y en el futuro.`,
+        ref: `Texto o fecha exacta y estilo de letra`,
+        time: `30 min a 1.5 horas`,
+        care: `Evitar roce con ropa ajustada la 1.ª semana`
+      }
+    };
+
+    const aftercareStages = [
+      `Etapa activa: Primeras 2 a 4 horas — prioridad en higiene limpia y retiro cuidadoso del vendaje.`,
+      `Etapa activa: Días 1 a 3 — lavado suave 2 a 3 veces al día e hidratación en capa muy delgada.`,
+      `Etapa activa: Días 4 a 14 — descamación natural; prohibido rascar o halar piel suelta.`,
+      `Etapa activa: Días 15 a 30+ — maduración profunda, sin inmersiones y uso constante de SPF 50+.`
+    ];
+
+    let appState = {
+      selectedSpecialty: `Blackwork`,
+      activeStage: 0,
+      checklist: {},
+      booking: {
+        name: ``,
+        style: `Blackwork`,
+        zone: ``,
+        size: ``,
+        availability: `Entre semana`,
+        idea: ``
+      }
+    };
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fallback when running outside host container
+      }
+    }
+
+    function selectSpecialty(name) {
+      const detail = specialtyDetails[name];
+      if (!detail) return;
+      appState.selectedSpecialty = name;
+
+      const cards = document.querySelectorAll('[data-style-card]');
+      cards.forEach(function (card) {
+        if (card.getAttribute('data-style-card') === name) {
+          card.classList.add('is-selected');
+        } else {
+          card.classList.remove('is-selected');
+        }
+      });
+
+      const badgeEl = document.getElementById('briefing-badge');
+      const headEl = document.getElementById('briefing-heading');
+      const descEl = document.getElementById('briefing-desc');
+      const refEl = document.getElementById('briefing-ref');
+      const timeEl = document.getElementById('briefing-time');
+      const careEl = document.getElementById('briefing-care');
+      const ctaEl = document.getElementById('briefing-cta-text');
+
+      if (badgeEl) badgeEl.textContent = detail.badge;
+      if (headEl) headEl.textContent = detail.heading;
+      if (descEl) descEl.textContent = detail.desc;
+      if (refEl) refEl.textContent = detail.ref;
+      if (timeEl) timeEl.textContent = detail.time;
+      if (careEl) careEl.textContent = detail.care;
+      if (ctaEl) ctaEl.textContent = `Cotizar ${name} por WhatsApp`;
+
+      persistState();
+    }
+
+    function handleSpecialtyKey(event, name) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        selectSpecialty(name);
+      }
+    }
+
+    function applySelectedStyleToBooking() {
+      const selectEl = document.getElementById('input-style');
+      if (selectEl) {
+        selectEl.value = appState.selectedSpecialty;
+      }
+      updateBookingPreview();
+      jumpToBooking();
+    }
+
+    function jumpToBooking() {
+      const agendaEl = document.getElementById('agenda');
+      if (agendaEl) {
+        agendaEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const nameInput = document.getElementById('input-name');
+      if (nameInput) {
+        setTimeout(function () { nameInput.focus(); }, 350);
+      }
+    }
+
+    function selectAftercareStage(index) {
+      appState.activeStage = index;
+
+      const stageButtons = document.querySelectorAll('[data-stage-btn]');
+      stageButtons.forEach(function (btn) {
+        const idx = Number(btn.getAttribute('data-stage-btn'));
+        if (idx === index) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const phaseCards = document.querySelectorAll('[data-phase-card]');
+      phaseCards.forEach(function (card) {
+        const idx = Number(card.getAttribute('data-phase-card'));
+        if (idx === index) {
+          card.classList.add('is-active');
+        } else {
+          card.classList.remove('is-active');
+        }
+      });
+
+      const summaryEl = document.getElementById('stage-summary-text');
+      if (summaryEl && aftercareStages[index]) {
+        summaryEl.textContent = aftercareStages[index];
+      }
+
+      persistState();
+    }
+
+    function renderChecklist() {
+      const tiles = document.querySelectorAll('[data-check-id]');
+      let done = 0;
+      tiles.forEach(function (tile) {
+        const id = tile.getAttribute('data-check-id');
+        if (appState.checklist && appState.checklist[id]) {
+          tile.classList.add('is-checked');
+          done += 1;
+        } else {
+          tile.classList.remove('is-checked');
+        }
+      });
+      const progressEl = document.getElementById('checklist-progress');
+      if (progressEl) {
+        progressEl.textContent = `${done} / ${tiles.length} completados`;
+      }
+    }
+
+    function toggleChecklistItem(id) {
+      if (!appState.checklist) appState.checklist = {};
+      appState.checklist[id] = !appState.checklist[id];
+      renderChecklist();
+      persistState();
+    }
+
+    function resetChecklist(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const span = btn.querySelector('span');
+        if (span) span.textContent = `Confirmar reinicio`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            if (span) span.textContent = `Reiniciar lista`;
+          }
+        }, 3000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      const span = btn.querySelector('span');
+      if (span) span.textContent = `Reiniciar lista`;
+      appState.checklist = {};
+      renderChecklist();
+      persistState();
+    }
+
+    function buildWhatsappMessage() {
+      const nameEl = document.getElementById('input-name');
+      const styleEl = document.getElementById('input-style');
+      const zoneEl = document.getElementById('input-zone');
+      const sizeEl = document.getElementById('input-size');
+      const availEl = document.getElementById('input-availability');
+      const ideaEl = document.getElementById('input-idea');
+
+      const name = nameEl && nameEl.value.trim() ? nameEl.value.trim() : `[Tu nombre]`;
+      const style = styleEl ? styleEl.value : `Blackwork`;
+      const zone = zoneEl && zoneEl.value.trim() ? zoneEl.value.trim() : `[Zona del cuerpo]`;
+      const size = sizeEl && sizeEl.value.trim() ? sizeEl.value.trim() : `[Tamaño en cm]`;
+      const avail = availEl ? availEl.value : `Entre semana`;
+      const idea = ideaEl && ideaEl.value.trim() ? ideaEl.value.trim() : `[Breve descripción de tu idea o fecha]`;
+
+      appState.booking = {
+        name: nameEl ? nameEl.value : ``,
+        style: style,
+        zone: zoneEl ? zoneEl.value : ``,
+        size: sizeEl ? sizeEl.value : ``,
+        availability: avail,
+        idea: ideaEl ? ideaEl.value : ``
+      };
+
+      return `Hola Santiago, soy ${name}. Quiero cotizar un tatuaje en Santioz Tattoo Studio (Lote 1, Casa 150):\n\n• Especialidad: ${style}\n• Zona del cuerpo: ${zone}\n• Tamaño aproximado: ${size}\n• Disponibilidad: ${avail}\n• Idea / detalle: ${idea}\n\n(Adjunto imágenes de referencia en este chat).`;
+    }
+
+    function updateBookingPreview() {
+      const previewEl = document.getElementById('whatsapp-preview');
+      if (previewEl) {
+        previewEl.textContent = buildWhatsappMessage();
+      }
+      persistState();
+    }
+
+    function copyTextDirect(text, statusId, successMessage) {
+      const statusEl = document.getElementById(statusId);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (statusEl) statusEl.textContent = successMessage;
+        }).catch(function () {
+          fallbackCopy(text, statusEl, successMessage);
+        });
+      } else {
+        fallbackCopy(text, statusEl, successMessage);
+      }
+    }
+
+    function fallbackCopy(text, statusEl, successMessage) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        if (statusEl) statusEl.textContent = successMessage;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = `Selecciona y copia manualmente: ${text}`;
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copyWhatsappProposal() {
+      const msg = buildWhatsappMessage();
+      copyTextDirect(msg, 'booking-copy-status', `Mensaje copiado. Envíalo por WhatsApp al 310 716 7932 junto con tus referencias.`);
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (saved.selectedSpecialty && specialtyDetails[saved.selectedSpecialty]) {
+        appState.selectedSpecialty = saved.selectedSpecialty;
+      }
+      if (typeof saved.activeStage === 'number' && saved.activeStage >= 0 && saved.activeStage <= 3) {
+        appState.activeStage = saved.activeStage;
+      }
+      if (saved.checklist && typeof saved.checklist === 'object') {
+        appState.checklist = saved.checklist;
+      }
+      if (saved.booking && typeof saved.booking === 'object') {
+        appState.booking = saved.booking;
+        const nameEl = document.getElementById('input-name');
+        const styleEl = document.getElementById('input-style');
+        const zoneEl = document.getElementById('input-zone');
+        const sizeEl = document.getElementById('input-size');
+        const availEl = document.getElementById('input-availability');
+        const ideaEl = document.getElementById('input-idea');
+
+        if (nameEl && saved.booking.name) nameEl.value = saved.booking.name;
+        if (styleEl && saved.booking.style) styleEl.value = saved.booking.style;
+        if (zoneEl && saved.booking.zone) zoneEl.value = saved.booking.zone;
+        if (sizeEl && saved.booking.size) sizeEl.value = saved.booking.size;
+        if (availEl && saved.booking.availability) availEl.value = saved.booking.availability;
+        if (ideaEl && saved.booking.idea) ideaEl.value = saved.booking.idea;
+      }
+    }
+
+    function setupScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) return;
+      targets.forEach(function (el) {
+        el.classList.add('will-animate');
+      });
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      targets.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreFromState(saved);
+          }
+        }
+      } catch (e) {
+        // Ignore host storage read errors gracefully
+      }
+
+      selectSpecialty(appState.selectedSpecialty);
+      selectAftercareStage(appState.activeStage);
+      renderChecklist();
+      const previewEl = document.getElementById('whatsapp-preview');
+      if (previewEl) {
+        previewEl.textContent = buildWhatsappMessage();
+      }
+
+      setupScrollReveal();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore outside host container
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
